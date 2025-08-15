@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Confession Page</title>
+  <!-- Google Font for better style -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      background-color: white;
+      font-family: 'Quicksand', sans-serif;
+      margin: 0;
+      text-align: center;
+    }
+
+    /* Page 1 Styling */
+    #page1 {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .green-button {
+      background-color: green;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 1.5rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      font-weight: 600;
+    }
+
+    .green-button:hover {
+      background-color: darkgreen;
+    }
+
+    /* Page 2 Styling */
+    #page2 {
+      padding-top: 40px; /* start a bit lower from top */
+    }
+
+    #message-container {
+      font-size: 1.6rem; /* bigger text */
+      line-height: 1.8;
+      max-width: 800px;
+      margin: 0 auto; /* centered horizontally */
+      white-space: pre-wrap; /* keep line breaks */
+      min-height: 250px; /* reserve space so GIF doesn't shift text */
+    }
+
+    /* GIF Styling */
+    #final-gif {
+      display: none;           /* hidden until typing finishes */
+      margin: 30px auto 0;     /* centered */
+      max-width: 500px;        /* bigger gif */
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1 -->
+  <div id="page1">
+    <h1 id="greeting-text">Hello Alliyahh!</h1>
+    <button class="green-button" id="sayHelloBtn">Say hello</button>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div id="page2" style="display: none;">
+    <div id="message-container"></div>
+    <img id="final-gif" src="" alt="Cute GIF" />
+  </div>
+
+  <script>
+    /* ===== CUSTOMIZE HERE ===== */
+    const typingSpeed = 50; // ms per character
+
+    const fullMessage =
+       "Hey Alliyah, this is me, you know who lol.\n" +
+  "I've been meaning to tell you something, but I think it's already pretty obvious lol.\n" +
+  "I really, really like you. I don't even know exactly why, I just do.\n" +
+  "Honestly, I think about you a lot.\n" +
+  "You're amazing in so many ways, I love your personality, your style, your humor.\n" +
+  "Really, just everything about you.\n" +
+  "I don't expect you to feel the same way right now, but I can wait.\n" +
+  "Thanks for understanding, so yeah… I like you. A lot.";
+  
+// ✅ Direct .gif URL
+const finalGifURL = "https://media3.giphy.com/media/3Owa0TWYqHi5RZYGql/giphy.gif";
+
+/* ===== SCRIPT ===== */
+const sayHelloBtn = document.getElementById("sayHelloBtn");
+const page1 = document.getElementById("page1");
+const page2 = document.getElementById("page2");
+const messageContainer = document.getElementById("message-container");
+const finalGif = document.getElementById("final-gif");
+
+sayHelloBtn.addEventListener("click", () => {
+  page1.style.display = "none";
+  page2.style.display = "block";
+
+  // Show GIF immediately under the text container
+  finalGif.src = finalGifURL;
+  finalGif.style.display = "block";
+
+  typeMessage(fullMessage);
+});
+
+function typeMessage(text) {
+  let i = 0;
+  const interval = setInterval(() => {
+    const char = text.charAt(i);
+
+    if (char === "\n") {
+      messageContainer.innerHTML += "<br>";
+    } else {
+      messageContainer.innerHTML += char;
+    }
+
+    // Keep GIF slightly below text
+    finalGif.style.marginTop = "15px";
+
+    i++;
+    if (i === text.length) {
+      clearInterval(interval);
+    }
+  }, typingSpeed);
+}
+  </script>
+
+</body>
+</html>
